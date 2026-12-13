@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CivilTech</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172554;
+}
+
+header {
+  background: #102d4f;
+  color: white;
+  padding: 25px 18px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 27px;
+}
+
+header p {
+  color: #cbd5e1;
+}
+
+nav {
+  display: flex;
+  overflow-x: auto;
+  background: #17446d;
+}
+
+nav button {
+  border: 0;
+  padding: 14px;
+  background: transparent;
+  color: white;
+  white-space: nowrap;
+}
+
+main {
+  padding: 18px;
+}
+
+.card {
+  background: white;
+  padding: 18px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #0001;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+}
+
+.action {
+  background: #1769aa;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 7px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.result {
+  font-weight: bold;
+  color: #087443;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1> CIVILTECH </h1>
+<p>Engineering Knowledge. Practical Solutions.</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('calculators')">Calculators</button>
+<button onclick="show('survey')">Surveying</button>
+<button onclick="show('materials')">Materials</button>
+<button onclick="show('learning')">Learning</button>
+</nav>
+
+<main id="content">
+
+<div class="card">
+<h2>Welcome to CivilTech!</h2>
+<p>Your digital companion for Civil Engineering.</p>
+<p>Learn, calculate and explore engineering concepts.</p>
+</div>
+
+<div class="card">
+<h3>Our Features</h3>
+<p>📐 Engineering Calculators</p>
+<p>🏗️ Structural Engineering</p>
+<p>📏 Surveying Tools</p>
+<p>🧱 Construction Materials</p>
+<p>📚 Engineering Learning Library</p>
+</div>
+
+</main>
+
+<footer>
+CivilTech © 2026 | Built for Engineering
+</footer>
+
+<script>
+
+function show(page) {
+
+let content = document.getElementById("content");
+
+if(page === "home") {
+content.innerHTML = `
+<div class="card">
+<h2>Welcome to CivilTech!</h2>
+<p>Your digital engineering companion.</p>
+</div>`;
+}
+
+if(page === "calculators") {
+content.innerHTML = `
+<div class="card">
+<h2>Engineering Calculators</h2>
+<h3>Area of a Rectangle</h3>
+<input id="length" type="number" placeholder="Length (m)">
+<input id="width" type="number" placeholder="Width (m)">
+<button class="action" onclick="area()">Calculate Area</button>
+<div id="areaResult" class="result"></div>
+</div>
+
+<div class="card">
+<h3>Concrete Volume</h3>
+<input id="cl" type="number" placeholder="Length (m)">
+<input id="cw" type="number" placeholder="Width (m)">
+<input id="ch" type="number" placeholder="Height (m)">
+<button class="action" onclick="volume()">Calculate Volume</button>
+<div id="volumeResult" class="result"></div>
+</div>`;
+}
+
+if(page === "survey") {
+content.innerHTML = `
+<div class="card">
+<h2>Surveying</h2>
+<p>Explore basic surveying concepts.</p>
+<p>• Levelling</p>
+<p>• Chain surveying</p>
+<p>• Compass surveying</p>
+<p>• Contouring</p>
+</div>`;
+}
+
+if(page === "materials") {
+content.innerHTML = `
+<div class="card">
+<h2>Construction Materials</h2>
+<p>• Cement</p>
+<p>• Concrete</p>
+<p>• Steel</p>
+<p>• Timber</p>
+<p>• Bricks and blocks</p>
+</div>`;
+}
+
+if(page === "learning") {
+content.innerHTML = `
+<div class="card">
+<h2>Learning Library</h2>
+<p>Study important Civil Engineering topics.</p>
+<p>• Engineering Mechanics</p>
+<p>• Structural Analysis</p>
+<p>• Fluid Mechanics</p>
+<p>• Soil Mechanics</p>
+<p>• Building Technology</p>
+</div>`;
+}
+
+}
+
+function area() {
+let l = Number(document.getElementById("length").value);
+let w = Number(document.getElementById("width").value);
+
+document.getElementById("areaResult").innerText =
+l >= 0 && w >= 0 && document.getElementById("length").value !== "" && document.getElementById("width").value !== ""
+? "Area = " + (l*w) + " m²"
+: "Enter valid dimensions.";
+}
+
+function volume() {
+let l = Number(document.getElementById("cl").value);
+let w = Number(document.getElementById("cw").value);
+let h = Number(document.getElementById("ch").value);
+
+document.getElementById("volumeResult").innerText =
+l > 0 && w > 0 && h > 0
+? "Volume = " + (l*w*h) + " m³"
+: "Enter valid dimensions.";
+}
+
+</script>
+
+</body>
+</html>
